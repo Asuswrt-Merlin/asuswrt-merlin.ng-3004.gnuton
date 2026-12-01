@@ -65,6 +65,7 @@ alarmtimer(unsigned long sec, unsigned long usec)
 
 static void ledbtn_init()
 {
+	LED_status = LED_status_old = nvram_get_int("AllLED");
 }
 
 static void ledbtn_alarmtimer()
