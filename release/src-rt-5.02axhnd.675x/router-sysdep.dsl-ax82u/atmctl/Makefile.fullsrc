@@ -1,3 +1,17 @@
+#***********************************************************************
+#
+#  Copyright (c) 2006  Broadcom Corporation
+#  All Rights Reserved
+#  No portions of this material may be reproduced in any form without the
+#  written permission of:
+#          Broadcom Corporation
+#          16215 Alton Parkway
+#          Irvine, California 92619
+#  All information contained in this document is Broadcom Corporation
+#  company private, proprietary, and trade secret.
+#
+#***********************************************************************/
+
 #
 # In most cases, you only need to modify this first section.
 #
@@ -69,12 +83,12 @@ ifeq ($(strip $(BUILD_ATMCTL)), static)
 CFLAGS += -DBUILD_STATIC
 endif
 
-LIBS = -l$(LIBNAME) -lbcm_flashutil -lbcm_boardctl -lbcm_util -lsys_util -lgen_util -lrt
+LIBS = -l$(LIBNAME) -lgen_util -lbcm_util -lbcm_flashutil -lbcm_boardctl -lsys_util -lrt
+LIBS += -L$(HND_SRC)/router-sysdep/gen_util -lgen_util
+LIBS += -L$(HND_SRC)/router-sysdep/bcm_util -lbcm_util
 LIBS += -L$(HND_SRC)/router-sysdep/bcm_flashutil -lbcm_flashutil
 LIBS += -L$(HND_SRC)/router-sysdep/bcm_boardctl -lbcm_boardctl
-LIBS += -L$(HND_SRC)/router-sysdep/bcm_util -lbcm_util
 LIBS += -L$(HND_SRC)/router-sysdep/sys_util -lsys_util
-LIBS += -L$(HND_SRC)/router-sysdep/gen_util -lgen_util
 LIBS += -L$(HND_SRC)/router-sysdep/atmctl_lib -latmctl
 
 ifneq ($(strip $(BUILD_XTMCTL)),)
