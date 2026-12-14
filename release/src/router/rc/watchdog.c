@@ -3796,7 +3796,7 @@ void btn_check(void)
 
 #ifdef RTCONFIG_SW_CTRL_ALLLED
 			if (LED_status_on)
-				nvram_set_int("led_val", nvram_get_int("AllLED_brightness"));
+				nvram_set_int("led_val", 1);
 			else
 				nvram_set_int("led_val", nvram_get_int("AllLED"));
 			nvram_commit();
@@ -3923,6 +3923,12 @@ void btn_check(void)
 				nvram_set_int("led_disable", 1);
 				nvram_set_int("AllLED", 0);
 			}
+#ifdef RTCONFIG_SW_CTRL_ALLLED
+			if (LED_status_on)
+				nvram_set_int("led_val", 1);
+			else
+				nvram_set_int("led_val", 0);
+#endif
 			nvram_commit();
 		}
 #endif
