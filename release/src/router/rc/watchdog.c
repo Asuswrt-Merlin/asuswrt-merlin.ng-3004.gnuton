@@ -2860,6 +2860,7 @@ static inline void __handle_led_onoff_button(int led_onoff)
 	char prefix[sizeof("wlXXX_")];
 
 	nvram_set_int("AllLED", !!led_onoff);
+	nvram_set_int("led_disable", led_onoff ? 0 : 1);
 #if defined(RTCONFIG_RGBLED)
 	nvram_set_int("aurargb_enable", !!led_onoff);
 	nvram_commit();	
@@ -2921,6 +2922,7 @@ static inline void __handle_led_onoff_button(int led_onoff)
 static inline void __handle_led_onoff_button(int led_onoff)
 {
 	nvram_set_int("AllLED", !!led_onoff);
+	nvram_set_int("led_disable", led_onoff ? 0 : 1);
 #if defined(RTCONFIG_RGBLED)
 	nvram_set_int("aurargb_enable", !!led_onoff);
 	nvram_commit();
@@ -3525,10 +3527,14 @@ void btn_check(void)
 					LED_status_on = nvram_get_int("AllLED");
 
 
-					if (LED_status_on)
+					if (LED_status_on) {
+						nvram_set_int("led_disable", 1);
 						nvram_set_int("AllLED", 0);
-					else
+					}
+					else {
+						nvram_set_int("led_disable", 0);
 						nvram_set_int("AllLED", 1);
+					}
 					LED_status_on = !LED_status_on;
 
 					if (LED_status_on) {
@@ -3777,11 +3783,13 @@ void btn_check(void)
 			LED_status_on = !LED_status_on;
 			if (LED_status_on) {
 				TRACE_PT("LED turn to normal\n");
+				nvram_set_int("led_disable", 0);
 				nvram_set_int("AllLED", 1);
 				setAllLedNormal();
 			}
 			else {
 				TRACE_PT("LED turn off\n");
+				nvram_set_int("led_disable", 1);
 				nvram_set_int("AllLED", 0);
 				setAllLedOff();
 			}
@@ -3896,17 +3904,25 @@ void btn_check(void)
 		TRACE_PT("button BTN_LED pressed\n");
 #if defined(RTAC68U)
 		if (((!nvram_match("cpurev", "c0") || nvram_get_int("PA") == 5023 || (nvram_match("cpurev", "c0") && !nvram_get_int("PA"))) && LED_status == LED_status_on) ||
-		      (nvram_match("cpurev", "c0") && nvram_get_int("PA") != 5023 && nvram_get_int("PA") != 0 && LED_status_on))
+		      (nvram_match("cpurev", "c0") && nvram_get_int("PA") != 5023 && nvram_get_int("PA") != 0 && LED_status_on)) {
+			nvram_set_int("led_disable", 0);
 			nvram_set_int("AllLED", 1);
-		else
+		}
+		else {
+			nvram_set_int("led_disable", 1);
 			nvram_set_int("AllLED", 0);
+		}
 		nvram_commit();
 #elif defined(RTAC3200) || defined(RTCONFIG_BCM_7114) || defined(HND_ROUTER)
 		if (LED_status && (LED_status != LED_status_old)) {
-			if (LED_status_on)
+			if (LED_status_on) {
+				nvram_set_int("led_disable", 0);
 				nvram_set_int("AllLED", 1);
-			else
+			}
+			else {
+				nvram_set_int("led_disable", 1);
 				nvram_set_int("AllLED", 0);
+			}
 			nvram_commit();
 		}
 #endif
@@ -4164,10 +4180,14 @@ void btn_check(void)
 		LED_status_changed = 1;
 		LED_status_on = nvram_get_int("AllLED");
 
-		if (LED_status_on)
+		if (LED_status_on) {
+			nvram_set_int("led_disable", 1);
 			nvram_set_int("AllLED", 0);
-		else
+		}
+		else {
+			nvram_set_int("led_disable", 0);
 			nvram_set_int("AllLED", 1);
+		}
 		LED_status_on = !LED_status_on;
 
 		if (LED_status_on) {

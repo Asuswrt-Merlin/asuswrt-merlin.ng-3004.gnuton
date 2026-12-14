@@ -18865,11 +18865,13 @@ start_write_smb_conf();
 
 		/* off */
 		if (led_val == 0) {
+			nvram_set_int("led_disable", 1);
 			nvram_set("AllLED", "0");
 			setAllLedOff();
 		}
 		/* on/brightness */
 		else {
+			nvram_set_int("led_disable", 0);
 			if (AllLED == 0) {
 				nvram_set("AllLED", "1");
 				setAllLedNormal();
@@ -20814,6 +20816,7 @@ void setup_leds()
 {
 /*** Disable ***/
 	if (nvram_get_int("led_disable") == 1) {
+		nvram_set_int("led_disable", 1);
 		setAllLedOff();
 		nvram_set("AllLED", "0");
 #ifdef RTCONFIG_USB
@@ -20821,6 +20824,7 @@ void setup_leds()
 #endif
 	} else {
 /*** Enable ***/
+		nvram_set_int("led_disable", 0);
 		nvram_set("AllLED", "1");
 #if defined(RTAX86U_PRO) || defined(RTAX88U_PRO)
 		setAllLedNormal();
