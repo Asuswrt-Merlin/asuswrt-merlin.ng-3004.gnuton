@@ -20833,7 +20833,7 @@ void setup_leds()
 	if (nvram_get_int("led_disable") == 1) {
 		setAllLedOff();
 		nvram_set("AllLED", "0");
-#ifdef RTCONFIG_USB
+#if defined(RTCONFIG_USB) && !defined(RTCONFIG_NO_USBPORT)
 		stop_usbled();
 #endif
 	} else {
@@ -20844,7 +20844,7 @@ void setup_leds()
 		led_control(LED_POWER, LED_ON);	// Must be run after
 #else
 		led_control(LED_POWER, LED_ON);
-#ifdef RTCONFIG_USB
+#if defined(RTCONFIG_USB) && !defined(RTCONFIG_NO_USBPORT)
 		start_usbled();
 #endif
 #ifdef RTCONFIG_LED_ALL

@@ -1,6 +1,6 @@
 #!/bin/sh
 
-MODEL=RT-AX5400
+MODEL=${MODEL:-RT-AX5400}
 
 cd ./release/src/router/
 
