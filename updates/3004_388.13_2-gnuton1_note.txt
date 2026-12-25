@@ -1,0 +1,14 @@
+##  GNUton's Asus Merlin changelog  ##
+
+Date: December 25, 2026
+Release: 3004.388.13_2-gnuton1
+
+  - UPDATED: Upstream code to 3004.388.13_2
+  - UPDATED: Merged GPL 388_25817
+  - UPDATED: GNUton models to OpenSSL 3.5
+  - NEW: Asuswrt 6 web UI appearance modes and light/Black skin
+  - NEW: NFS kernel modules for DSL-AX82U
+  - CHANGED: Restored VPN Director and VPN Status tabs in TUF UI
+  - CHANGED: Enabled sch_cake modules on 5.04 HND models
+  - FIXED: Accept generated VIF MACs on 5.04 HND models
+  - FIXED: Asuswrt 6 dashboard, header, AiMesh and Guest Network layout issues
