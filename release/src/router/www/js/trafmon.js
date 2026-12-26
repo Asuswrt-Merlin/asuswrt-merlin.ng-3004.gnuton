@@ -235,3 +235,29 @@ function trafficChartTheme(){
 		txBorderColor: "rgba(" + chart2 + ", 1)"
 	};
 }
+
+/* Traffic Monitor pages define their chart colours in inline script variables.
+ * Replace them after parsing when the Asuswrt 6 skin is active, so the ASP
+ * pages do not need theme calls. */
+function applyTrafficChartTheme(){
+	if(typeof labelsColor === "undefined")
+		return;
+	var trafficTheme = trafficChartTheme();
+	if(!trafficTheme)
+		return;
+	labelsColor = trafficTheme.labelsColor;
+	gridColor = trafficTheme.gridColor;
+	ticksColor = trafficTheme.ticksColor;
+	rxBackgroundColor = trafficTheme.rxBackgroundColor;
+	rxBorderColor = trafficTheme.rxBorderColor;
+	txBackgroundColor = trafficTheme.txBackgroundColor;
+	txBorderColor = trafficTheme.txBorderColor;
+	chartBackgroundColor = trafficTheme.chartBackgroundColor;
+	tableLabelColor = trafficTheme.tableLabelColor;
+	tableValueColor = trafficTheme.tableValueColor;
+}
+
+if(document.readyState === "loading")
+	document.addEventListener("DOMContentLoaded", applyTrafficChartTheme);
+else
+	applyTrafficChartTheme();

@@ -61,7 +61,7 @@ and the overlays applied by `release/src/router/www/Makefile`:
 | `rt-ax92u` | RT-AX92U | default |
 | `rt-ax58u_v2` | RT-AX58U_V2 | default |
 
-The default UI profiles use `menuTree_bwdpi_traffic_analyzer.js` (the 3004
+The default UI profiles use `menuTree.js` (the 3004
 traffic-analyzer menu tree moved over `require/modules/menuTree.js`); the TUF
 profile uses `menuTree_TUF.js` and the `sysdep/FUNCTION/TUF_UI` overlay.
 
@@ -83,7 +83,7 @@ Add an entry to `profiles.json`:
   "label": "RT-AX82U_V2 (default UI)",
   "model": "RT-AX82U_V2",
   "ui": "default",
-  "menuTree": "menuTree_bwdpi_traffic_analyzer.js",
+  "menuTree": "menuTree.js",
   "bands": ["2g1", "5g1"],
   "overlays": [
     "sysdep/FUNCTION/QIS_V3",
@@ -208,8 +208,8 @@ If Chrome/Chromium is not installed the command prints
 ```
 
 - `theme` is the `data-webui-theme` attribute (`null` when the page does not
-  set it, e.g. the branded TUF login overlay; the base `Main_Login.asp` sets
-  `legacy` or `modern` itself).
+  set it, e.g. the branded TUF login overlay; the base login page sets
+  `legacy` or `modern` through `js/https_redirect/https_redirect.js`).
 - `variant` is the `data-webui-variant` attribute: `dark` or `light` for modern
   admin and login pages; `null` when the page sets no variant (legacy, branded
   builds and branded login overlays).
