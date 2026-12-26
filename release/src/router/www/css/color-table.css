@@ -5554,22 +5554,22 @@ html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body
 /* Issue #1088: the firewall tables have 4 and 6 columns, but their thead
  * cell still spans 7. Move that row to a caption so the table grid only has
  * the real columns, then let the inline width attributes size them. */
-html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .FormTable_table.fw_input_grid {
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .FormTable_table:has([name^=ipv4_fw_],[name^=ipv6_fw_]) {
 	table-layout: auto;
 }
 
-html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .FormTable_table.fw_input_grid thead {
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .FormTable_table:has([name^=ipv4_fw_],[name^=ipv6_fw_]) thead {
 	display: table-caption;
 }
 
-html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .FormTable_table.fw_input_grid :is(thead tr, thead td) {
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .FormTable_table:has([name^=ipv4_fw_],[name^=ipv6_fw_]) :is(thead tr, thead td) {
 	box-sizing: border-box;
 	display: block;
 	width: 100%;
 }
 
 /* Issue #1088: keep the firewall input matrices inside their cells. */
-html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .FormTable_table.fw_input_grid :is(input[type="text"], select) {
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .FormTable_table:has([name^=ipv4_fw_],[name^=ipv6_fw_]) :is(input[type="text"], select) {
 	box-sizing: border-box;
 	margin-left: 0;
 	max-width: 100%;
@@ -5577,25 +5577,35 @@ html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body
 	width: 100% !important; /* the grid cells own the column widths */
 }
 
-/* Issue #1088: firmware and signature version rows use a flex line so the
- * action button cannot overlap the version text. */
-html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .wrt6_fw_inline {
+/* Issue #1088: legacy firmware and signature rows offset their action button
+ * with inline negative margins. Stack the cell as a grid in Asuswrt 6 and
+ * clear those offsets so the text and button cannot overlap. */
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body :is(#sig_ver_field, #fw_version_tr) > td {
 	align-items: center;
-	display: flex;
-	flex-wrap: wrap;
-	gap: 8px 12px;
-	justify-content: space-between;
+	column-gap: 12px;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
 	min-height: 38px;
 }
 
-html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .wrt6_fw_inline > div:first-child {
-	flex: 1 1 220px;
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body :is(#sig_ver_field > td > div:first-child, #fw_version_tr > td > #FWString) {
+	grid-column: 1;
+	grid-row: 1;
+	height: auto !important; /* inline legacy 33px */
 	line-height: 1.5;
+	margin-top: 0 !important; /* inline legacy 5px */
 	min-width: 0;
 }
 
-html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .wrt6_fw_inline :is(#update_div, #linkpage_div) {
-	margin: 0 !important;
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body :is(#sig_ver_field > td > div:nth-child(2), #fw_version_tr > td > :is(#update_div, #linkpage_div)) {
+	grid-column: 2;
+	grid-row: 1;
+	justify-self: end;
+	margin: 0 !important; /* inline legacy 200px / -38px offset */
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body :is(#sig_ver_field > td > div:nth-child(n + 3), #fw_version_tr > td > :is(#check_beta_div, #check_states)) {
+	grid-column: 1 / -1;
 }
 
 html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #fw_version_tr #check_beta_div {
