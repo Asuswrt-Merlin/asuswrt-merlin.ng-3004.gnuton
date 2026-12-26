@@ -42,6 +42,7 @@ DARK_MUTED = "rgb(179, 179, 179)"
 WRT6_BG = "rgb(245, 245, 245)"
 WRT6_SURFACE = "rgb(255, 255, 255)"
 WRT6_SURFACE_ALT = "rgb(245, 247, 250)"
+WRT6_SURFACE_SOFT = "rgb(249, 250, 253)"
 WRT6_SURFACE_RAISED = "rgb(238, 242, 247)"
 WRT6_TEXT = "rgb(26, 26, 26)"
 WRT6_TEXT_STRONG = "rgb(16, 24, 40)"
@@ -56,6 +57,7 @@ WRT6_WARNING = "rgb(194, 65, 12)"
 WRT6_DARK_BG = "rgb(11, 11, 15)"
 WRT6_DARK_SURFACE = "rgb(21, 21, 25)"
 WRT6_DARK_SURFACE_ALT = "rgb(28, 28, 34)"
+WRT6_DARK_SURFACE_SOFT = "rgb(25, 25, 32)"
 WRT6_DARK_SURFACE_RAISED = "rgb(38, 38, 46)"
 WRT6_DARK_TEXT = "rgb(245, 245, 247)"
 WRT6_DARK_TEXT_STRONG = "rgb(255, 255, 255)"
@@ -1396,6 +1398,24 @@ SCENARIOS.append(
     )
 )
 
+WRT6_DSL_EVAL = (
+    "(function(){"
+    "var icon=document.getElementById('adsl_line_status');"
+    "if(!icon) return 'missing';"
+    "var chip=icon.parentElement;"
+    "var original=icon.className;"
+    "var labels={};"
+    "['linestatusup','linestatuselse','linestatusdiag','linestatusdown']"
+    ".forEach(function(cls){"
+    "icon.className=cls;"
+    "labels[cls]=getComputedStyle(chip,'::after').content"
+    ".replace(/[\"']/g,'');"
+    "});"
+    "icon.className=original;"
+    "return labels.linestatusup+'|'+labels.linestatuselse+'|'+"
+    "labels.linestatusdiag+'|'+labels.linestatusdown;"
+    "})()"
+)
 SCENARIOS.append(
     scenario(
         "wrt6-dsl",
@@ -1406,6 +1426,18 @@ SCENARIOS.append(
             page(
                 "/index.asp",
                 {
+                    "td:has(> #adsl_line_status)": selector(
+                        count=1,
+                        visible=True,
+                        background_color=WRT6_SURFACE_SOFT,
+                        border_radius="999px",
+                    ),
+                    "td:has(> #adsl_line_status)::after": selector(
+                        count=1,
+                        visible=True,
+                        content_present=True,
+                        content_contains="DSL: Link up",
+                    ),
                     "#adsl_line_status": selector(
                         count=1,
                         visible=True,
@@ -1416,6 +1448,8 @@ SCENARIOS.append(
             ),
         ],
         args=["--feature", "dsl=1", "--nvram", "dsltmp_adslsyncsts=up"],
+        evals=[(WRT6_DSL_EVAL, "DSL: Link up|DSL: Initializing|"
+                               "DSL: Diagnosing|DSL: Link down")],
         dom_theme=MODERN,
     )
 )
@@ -1784,6 +1818,7 @@ WRT6_DARK_LINK = "rgb(76, 159, 255)"
 WRT6_DARK_COLOR_MAP = {
     WRT6_SURFACE: WRT6_DARK_SURFACE,
     WRT6_SURFACE_ALT: WRT6_DARK_SURFACE_ALT,
+    WRT6_SURFACE_SOFT: WRT6_DARK_SURFACE_SOFT,
     WRT6_SURFACE_RAISED: WRT6_DARK_SURFACE_RAISED,
     WRT6_BG: WRT6_DARK_BG,
     WRT6_TEXT: WRT6_DARK_TEXT,
@@ -2085,6 +2120,14 @@ def check_selector(failures, where, name, report, spec, banner_bottom=None):
         value = report.get("content")
         if value in (None, "none"):
             add_failure(failures, where, f"{name!r} has no generated content")
+    if "content_contains" in spec:
+        value = report.get("content") or ""
+        if spec["content_contains"] not in value:
+            add_failure(
+                failures, where,
+                f"{name!r} content does not contain "
+                f"{spec['content_contains']!r} (got {value!r})",
+            )
     if "background_color" in spec:
         value = report.get("backgroundColor")
         if value != spec["background_color"]:

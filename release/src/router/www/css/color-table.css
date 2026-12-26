@@ -3414,7 +3414,7 @@ html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body
 	vertical-align: middle;
 }
 
-html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td:has(#notification_status, #wifi_hw_sw_status, #connect_status, #guestnetwork_status, #usb_status, #printer_status) {
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td:has(#notification_status, #wifi_hw_sw_status, #connect_status, #guestnetwork_status, #adsl_line_status, #usb_status, #printer_status) {
 	background-color: var(--wrt6-d-surface-soft);
 	border: 1px solid var(--wrt6-d-border-soft);
 	border-radius: 999px;
@@ -3427,7 +3427,7 @@ html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body
 	width: auto !important;
 }
 
-html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td:has(#notification_status, #wifi_hw_sw_status, #connect_status, #guestnetwork_status, #usb_status, #printer_status)::after {
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td:has(#notification_status, #wifi_hw_sw_status, #connect_status, #guestnetwork_status, #adsl_line_status, #usb_status, #printer_status)::after {
 	color: var(--wrt6-d-text-body);
 	content: none;
 	font-family: inherit;
@@ -3458,8 +3458,12 @@ html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body
 	order: 4;
 }
 
-html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td:has(#printer_status) {
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td:has(#adsl_line_status) {
 	order: 5;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td:has(#printer_status) {
+	order: 6;
 }
 
 /* Legacy notification.css hides the icon when there are no alerts; keep the
@@ -3500,6 +3504,22 @@ html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body
 	content: "Guest Wi-Fi: Off";
 }
 
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td:has(#adsl_line_status.linestatusup)::after {
+	content: "DSL: Link up";
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td:has(#adsl_line_status.linestatusdown)::after {
+	content: "DSL: Link down";
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td:has(#adsl_line_status.linestatuselse)::after {
+	content: "DSL: Initializing";
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td:has(#adsl_line_status.linestatusdiag)::after {
+	content: "DSL: Diagnosing";
+}
+
 html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td:has(#usb_status.usbstatuson)::after {
 	content: "USB: On";
 }
@@ -3516,7 +3536,7 @@ html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body
 	content: "Printer: Off";
 }
 
-html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td:has(#notification_status, #wifi_hw_sw_status, #connect_status, #guestnetwork_status, #usb_status, #printer_status):hover {
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td:has(#notification_status, #wifi_hw_sw_status, #connect_status, #guestnetwork_status, #adsl_line_status, #usb_status, #printer_status):hover {
 	background-color: var(--wrt6-d-accent-soft);
 	border-color: var(--wrt6-d-border);
 	box-shadow: var(--wrt6-d-shadow);
@@ -3600,11 +3620,11 @@ html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body
 }
 
 @media screen and (max-width: 900px) {
-	html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td:has(#notification_status, #wifi_hw_sw_status, #connect_status, #guestnetwork_status, #usb_status, #printer_status)::after {
+	html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td:has(#notification_status, #wifi_hw_sw_status, #connect_status, #guestnetwork_status, #adsl_line_status, #usb_status, #printer_status)::after {
 		content: none !important;
 	}
 
-	html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td:has(#notification_status, #wifi_hw_sw_status, #connect_status, #guestnetwork_status, #usb_status, #printer_status) {
+	html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td:has(#notification_status, #wifi_hw_sw_status, #connect_status, #guestnetwork_status, #adsl_line_status, #usb_status, #printer_status) {
 		padding: 0 9px;
 	}
 }
